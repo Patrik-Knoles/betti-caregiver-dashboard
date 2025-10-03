@@ -1,17 +1,20 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { SidebarNavigation } from "@/components/sidebar-navigation"
-import { RealTimeStatus } from "@/components/real-time-status"
-import { ActivityFeed } from "@/components/activity-feed"
-import { AlertsSafety } from "@/components/alerts-safety"
-import { HealthSummary } from "@/components/health-summary"
-import { CommunicationTools } from "@/components/communication-tools"
-import { RemindersScheduling } from "@/components/reminders-scheduling"
-import { InsightsTrends } from "@/components/insights-trends"
+import { useState } from "react";
+import { SidebarNavigation } from "@/components/sidebar-navigation";
+import { RealTimeStatus } from "@/components/real-time-status";
+import { ActivityFeed } from "@/components/activity-feed";
+import { AlertsSafety } from "@/components/alerts-safety";
+import { HealthSummary } from "@/components/health-summary";
+import { CommunicationTools } from "@/components/communication-tools";
+import { RemindersScheduling } from "@/components/reminders-scheduling";
+import { InsightsTrends } from "@/components/insights-trends";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Dashboard() {
-  const [activeSection, setActiveSection] = useState("dashboard")
+  const [activeSection, setActiveSection] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const renderMainContent = () => {
     switch (activeSection) {
@@ -38,31 +41,65 @@ export default function Dashboard() {
               <InsightsTrends />
             </div>
           </div>
-        )
+        );
       case "activity":
-        return <ActivityFeed />
+        return <ActivityFeed />;
       case "health":
-        return <HealthSummary />
+        return <HealthSummary />;
       case "alerts":
-        return <AlertsSafety />
+        return <AlertsSafety />;
       case "communication":
-        return <CommunicationTools />
+        return <CommunicationTools />;
       case "reminders":
-        return <RemindersScheduling />
+        return <RemindersScheduling />;
       case "reports":
-        return <InsightsTrends />
+        return <InsightsTrends />;
       default:
-        return <div>Section not found</div>
+        return <div>Section not found</div>;
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-background flex">
+      {/* Sidebar for large screens */}
+      <div className="hidden lg:block">
+        <SidebarNavigation
+          activeSection={activeSection}
+          onSectionChange={setActiveSection}
+        />
+      </div>
+
+      {/* Mobile sidebar (toggleable) */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        >
+          <div className="absolute left-0 top-0 bottom-0 w-64 bg-white dark:bg-gray-900 p-4">
+            <SidebarNavigation
+              activeSection={activeSection}
+              onSectionChange={setActiveSection}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Main content */}
       <main className="flex-1 p-6 overflow-auto">
+        {/* Mobile header with menu button */}
+        <div className="flex items-center justify-between mb-4 lg:hidden">
+          <h1 className="text-xl font-semibold">Dashboard</h1>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+        </div>
+
         <div className="max-w-7xl mx-auto">{renderMainContent()}</div>
       </main>
-
-      <SidebarNavigation activeSection={activeSection} onSectionChange={setActiveSection} />
     </div>
-  )
+  );
 }

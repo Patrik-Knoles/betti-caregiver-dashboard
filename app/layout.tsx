@@ -4,12 +4,12 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
+import { SidebarNavigation } from "@/components/sidebar-navigation"
 import "./globals.css"
 
 export const metadata: Metadata = {
   title: "Betti Caregiver Dashboard",
-  description: "Professional caregiver monitoring and communication platform",
-  generator: "v0.app",
+  description: "Professional caregiver monitoring and communication platform"
 }
 
 export default function RootLayout({

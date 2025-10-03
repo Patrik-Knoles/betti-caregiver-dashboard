@@ -38,19 +38,29 @@ export function SidebarNavigation({ activeSection, onSectionChange }: SidebarNav
   return (
     <div
       className={cn(
-        "bg-sidebar border-l border-sidebar-border transition-all duration-300 flex flex-col",
-        isCollapsed ? "w-16" : "w-64",
+        "bg-sidebar border-r border-sidebar-border transition-all duration-300 flex flex-col h-full w-60", // use h-full (parent is h-screen)
+        isCollapsed ? "w-16" : "w-60"
       )}
     >
       {/* Header */}
-      <div className="p-4 border-b border-sidebar-border">
+      <div className="p-4 border-b border-sidebar-border flex-shrink-0 w-full">
         <div className="flex items-center justify-between">
           {!isCollapsed && (
             <div className="flex items-center space-x-3">
-              <Image src="/betti-logo.png" alt="Betti" width={32} height={32} className="rounded-lg" />
+              <Image
+                src="/betti-logo.png"
+                alt="Betti"
+                width={32}
+                height={32}
+                className="rounded-lg"
+              />
               <div>
-                <h1 className="font-serif font-bold text-lg text-sidebar-foreground">Betti</h1>
-                <p className="text-xs text-muted-foreground">Caregiver Dashboard</p>
+                <h1 className="font-serif font-bold text-lg text-sidebar-foreground">
+                  Betti
+                </h1>
+                <p className="text-xs text-muted-foreground">
+                  Caregiver Dashboard
+                </p>
               </div>
             </div>
           )}
@@ -62,18 +72,22 @@ export function SidebarNavigation({ activeSection, onSectionChange }: SidebarNav
               onClick={() => setIsCollapsed(!isCollapsed)}
               className="text-sidebar-foreground hover:bg-sidebar-accent"
             >
-              {isCollapsed ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+              {isCollapsed ? (
+                <ChevronLeft className="h-4 w-4" />
+              ) : (
+                <ChevronRight className="h-4 w-4" />
+              )}
             </Button>
           </div>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-2">
+      <nav className="flex-1 overflow-y-auto p-2">
         <div className="space-y-1">
           {navigationItems.map((item) => {
-            const Icon = item.icon
-            const isActive = activeSection === item.id
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
 
             return (
               <Button
@@ -84,7 +98,7 @@ export function SidebarNavigation({ activeSection, onSectionChange }: SidebarNav
                   isActive
                     ? "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90"
                     : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                  isCollapsed && "justify-center px-2",
+                  isCollapsed && "justify-center px-2"
                 )}
                 onClick={() => onSectionChange(item.id)}
               >
@@ -92,14 +106,16 @@ export function SidebarNavigation({ activeSection, onSectionChange }: SidebarNav
                 {!isCollapsed && (
                   <div className="flex flex-col items-start">
                     <span className="font-medium">{item.label}</span>
-                    <span className="text-xs opacity-70">{item.description}</span>
+                    <span className="text-xs opacity-70">
+                      {item.description}
+                    </span>
                   </div>
                 )}
               </Button>
-            )
+            );
           })}
         </div>
       </nav>
     </div>
-  )
+  );
 }
