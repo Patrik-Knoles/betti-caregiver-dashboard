@@ -1,6 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import Link from "next/link"
+import {usePathname} from "next/navigation"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -15,17 +17,68 @@ import {
   BarChart3,
   ChevronLeft,
   ChevronRight,
+  MapPin,
+  Lock
+  
 } from "lucide-react"
 
 const navigationItems = [
-  { id: "dashboard", label: "Dashboard", icon: Home, description: "real-time overview" },
-  { id: "activity", label: "Activity Feed", icon: Activity, description: "logs & last seen" },
-  { id: "health", label: "Health & Wellness", icon: Heart, description: "meds, hydration, meals, sleep" },
-  { id: "alerts", label: "Alerts & Safety", icon: Shield, description: "falls, inactivity, emergencies" },
-  { id: "communication", label: "Communication", icon: MessageCircle, description: "messaging, video calls" },
-  { id: "reminders", label: "Reminders & Scheduling", icon: Calendar, description: "calendar + reminders" },
-  { id: "reports", label: "Reports/Insights", icon: BarChart3, description: "weekly/monthly summaries" },
-]
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: Home,
+    description: "real-time overview",
+  },
+  {
+    id: "activity",
+    label: "Activity Feed",
+    icon: Activity,
+    description: "logs & last seen",
+  },
+  {
+    id: "health",
+    label: "Health & Wellness",
+    icon: Heart,
+    description: "meds, hydration, meals, sleep",
+  },
+  {
+    id: "location",
+    label: "Location",
+    href: "/occupancy",
+    icon: MapPin,
+    description: "current location",
+  },
+  {
+    id: "alerts",
+    label: "Alerts & Safety",
+    icon: Shield,
+    description: "falls, inactivity, emergencies",
+  },
+  {
+    id: "communication",
+    label: "Communication",
+    icon: MessageCircle,
+    description: "messaging, video calls",
+  },
+  {
+    id: "reminders",
+    label: "Reminders & Scheduling",
+    icon: Calendar,
+    description: "calendar + reminders",
+  },
+  {
+    id: "reports",
+    label: "Reports/Insights",
+    icon: BarChart3,
+    description: "weekly/monthly summaries",
+  },
+  {
+    id: "security",
+    label: "Security",
+    icon: Lock,
+    description: "home security status",
+  },
+];
 
 interface SidebarNavigationProps {
   activeSection: string

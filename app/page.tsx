@@ -11,6 +11,7 @@ import { RemindersScheduling } from "@/components/reminders-scheduling";
 import { InsightsTrends } from "@/components/insights-trends";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MentalHealthCard } from "@/components/mental-health-card";
 
 export default function Dashboard() {
   const [activeSection, setActiveSection] = useState("dashboard");
@@ -22,21 +23,22 @@ export default function Dashboard() {
         return (
           <div className="space-y-6">
             <RealTimeStatus />
+            <MentalHealthCard />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-1 gap-6">
               {/* Top Row */}
-              <div className="space-y-6">
+              <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 animate-in fade-in slide-in-from-top-4 duration-500 delay-300">
                 <AlertsSafety />
                 <ActivityFeed />
               </div>
-              <div className="space-y-6">
+              <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 animate-in fade-in slide-in-from-top-4 duration-500 delay-300">
                 <HealthSummary />
                 <CommunicationTools />
               </div>
             </div>
 
             {/* Bottom Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 animate-in fade-in slide-in-from-top-4 duration-500 delay-300">
               <RemindersScheduling />
               <InsightsTrends />
             </div>
