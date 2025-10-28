@@ -12,6 +12,8 @@ import { InsightsTrends } from "@/components/insights-trends";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MentalHealthCard } from "@/components/mental-health-card";
+import { OccupancyCard } from "@/components/occupancy-card";
+import SecurityPage from "./security/page";
 
 export default function Dashboard() {
   const [activeSection, setActiveSection] = useState("dashboard");
@@ -56,6 +58,10 @@ export default function Dashboard() {
         return <RemindersScheduling />;
       case "reports":
         return <InsightsTrends />;
+      case "location":
+        return <OccupancyCard />;
+      case "security":
+        return <SecurityPage />;
       default:
         return <div>Section not found</div>;
     }
